@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { HiOutlineExternalLink, HiOutlineArrowRight } from "react-icons/hi";
 import { FaGithub } from "react-icons/fa";
 import Reveal from "@/components/Reveal";
+import ProjectCardVisual from "@/components/ProjectCardVisual";
+import SectionBackground from "@/components/SectionBackground";
 import ProjectModal from "@/components/ProjectModal";
 import { projects, hasExternalProjectLink, profile, type Project } from "@/data/portfolio";
 import "./Projects.css";
@@ -32,6 +34,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="projects section">
+      <SectionBackground image={profile.backgroundImages.projects} opacity={0.28} position="center top" />
       <div className="container">
         <Reveal className="projects__header">
           <p className="section-label">Portfolio</p>
@@ -60,16 +63,7 @@ export default function Projects() {
                   transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 >
                   <div className="project-card__visual">
-                    <div
-                      className="project-card__placeholder"
-                      style={{
-                        background: `linear-gradient(135deg, 
-                        hsl(${220 + i * 30}, 30%, 12%), 
-                        hsl(${40 + i * 20}, 40%, 18%))`,
-                      }}
-                    >
-                      <span>{project.category}</span>
-                    </div>
+                    <ProjectCardVisual project={project} index={i} />
                     <div className="project-card__overlay" aria-hidden>
                       <span className="project-card__link">
                         {external ? (

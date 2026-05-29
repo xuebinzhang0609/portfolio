@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from "react";
 import {
   HiOutlineMail,
-  HiOutlinePhone,
   HiOutlineLocationMarker,
   HiOutlineGlobeAlt,
 } from "react-icons/hi";
@@ -36,10 +35,6 @@ export default function Contact() {
             <li>
               <HiOutlineMail />
               <a href={`mailto:${profile.email}`}>{profile.email}</a>
-            </li>
-            <li>
-              <HiOutlinePhone />
-              <span>{profile.phone}</span>
             </li>
             <li>
               <HiOutlineLocationMarker />

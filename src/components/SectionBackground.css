@@ -1,0 +1,26 @@
+.section-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-bg__image {
+  position: absolute;
+  inset: -8%;
+  background-size: cover;
+  background-repeat: no-repeat;
+  filter: saturate(0.75) contrast(1.05);
+}
+
+.section-bg__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 5, 8, 0.72) 0%,
+    rgba(10, 10, 15, 0.62) 50%,
+    rgba(5, 5, 8, 0.75) 100%
+  );
+}

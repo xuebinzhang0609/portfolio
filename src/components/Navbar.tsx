@@ -92,13 +92,14 @@ export default function Navbar() {
 
           <div className="navbar__actions">
             {!isMobileNav && (
-              <button
-                type="button"
+              <a
+                href={profile.golance}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn btn-primary navbar__cta"
-                onClick={() => scrollTo("contact")}
               >
                 Hire Me
-              </button>
+              </a>
             )}
 
             {isMobileNav && (
@@ -132,13 +133,15 @@ export default function Navbar() {
                   {link.label}
                 </button>
               ))}
-              <button
-                type="button"
+              <a
+                href={profile.golance}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="btn btn-primary navbar__mobile-cta"
-                onClick={() => scrollTo("contact")}
+                onClick={() => setMenuOpen(false)}
               >
                 Hire Me
-              </button>
+              </a>
             </div>
           </motion.div>
         )}

@@ -4,7 +4,12 @@
 }
 
 .about {
-  background: linear-gradient(180deg, var(--bg-deep) 0%, var(--bg) 50%, var(--bg-deep) 100%);
+  background: transparent;
+}
+
+.about .container {
+  position: relative;
+  z-index: 1;
 }
 
 .about__grid {

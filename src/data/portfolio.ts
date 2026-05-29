@@ -4,16 +4,19 @@ export const profile = {
   subtitle: "AI Developer · Computer Vision · Full-Stack Engineer",
   tagline: "Vision AI · LLM · .NET · React · Angular · Mobile",
   location: "Available Worldwide · Remote",
-  email: "hello@example.com",
-  phone: "+1 (000) 000-0000",
+  email: "xuebin.zhang0609@outlook.com",
   golance: "https://golance.com/freelancer/zhang.xuebin",
   github: "https://github.com/Hero555007",
-  linkedin: "https://linkedin.com/in/your-profile",
+  linkedin: "https://www.linkedin.com/in/xuebin-zhang-b16590412/",
   availability: "Open to new projects",
   availabilityDetail: "Freelance · Contract · Remote",
   photo: "/user_photo.png",
-  /** Optional: add public/hero-bg.jpg for a custom hero photo background */
-  heroBackgroundImage: "/hero-bg.jpg",
+  /** Low-opacity section backgrounds in public/ */
+  backgroundImages: {
+    about: "/b_photo_1.png",
+    services: "/b_photo_2.png",
+    projects: "/b_photo_3.png",
+  },
   hourlyRate: "$—/hr",
   yearsExperience: "10+",
 };
@@ -185,7 +188,7 @@ export const projects = [
       "Operations dashboards with role-based access",
     ],
     tech: ["ASP.NET Core", "Computer Vision", "Azure OpenAI", "OCR"],
-    image: "/projects/placeholder-1.jpg",
+    image: "/projects/project-1.png",
     link: "",
   },
   {
@@ -200,7 +203,7 @@ export const projects = [
       "React Native / Expo with REST backend",
     ],
     tech: ["React Native", "Expo", "Vision API", "REST API"],
-    image: "/projects/placeholder-2.jpg",
+    image: "/projects/project-2.png",
     link: "",
   },
   {
@@ -215,7 +218,7 @@ export const projects = [
       "Open-source reference implementation on GitHub",
     ],
     tech: ["Angular", "TypeScript", "RxJS"],
-    image: "/projects/placeholder-3.jpg",
+    image: "/projects/project-3.png",
     link: "https://github.com/Hero555007",
   },
   {
@@ -230,7 +233,37 @@ export const projects = [
       "ASP.NET MVC with maintainable layered structure",
     ],
     tech: ["ASP.NET MVC", "JavaScript", "SQL Server"],
-    image: "/projects/placeholder-4.jpg",
+    image: "/projects/project-4.png",
+    link: "",
+  },
+  {
+    title: "Expo Fleet & Dispatch Mobile",
+    category: "Mobile · React Native",
+    description:
+      "Cross-platform driver and dispatcher app built with React Native and Expo — live job routing, push notifications, offline job queues, and map-based status updates for logistics teams.",
+    highlights: [
+      "Real-time job assignment with push alerts",
+      "Offline-first job list with background sync",
+      "Map integration for routes and delivery status",
+      "Shared API layer with ASP.NET Core backend",
+    ],
+    tech: ["React Native", "Expo", "Maps", "Push Notifications"],
+    image: "/projects/project-5.png",
+    link: "",
+  },
+  {
+    title: "React SaaS Admin Dashboard",
+    category: "Web · React · API",
+    description:
+      "Multi-tenant SaaS admin portal with React front end and ASP.NET Core APIs — subscription metrics, user management, role-based access, and analytics dashboards for product operators.",
+    highlights: [
+      "Multi-tenant architecture with tenant isolation",
+      "Interactive charts and KPI dashboards",
+      "RBAC admin screens and audit logging",
+      "REST API integration with JWT authentication",
+    ],
+    tech: ["React", "ASP.NET Core", "SQL Server", "REST API"],
+    image: "/projects/project-6.png",
     link: "",
   },
 ] as const;
@@ -244,23 +277,23 @@ export function hasExternalProjectLink(link: string): boolean {
 export const testimonials = [
   {
     quote:
+      "A true vision AI developer — integrated OCR and multimodal LLM features into our .NET app quickly, with clean architecture and excellent documentation.",
+    author: "Nam Phan",
+    role: "Product Manager, Homefield",
+    avatar: "/avatars/placeholder.jpg",
+  },
+  {
+    quote:
       "Exceptional developer — delivered our API migration ahead of schedule and helped us pilot computer-vision features for document processing with clear, maintainable code.",
-    author: "Client Name",
-    role: "CTO, Company Name",
+    author: "Gubindar L",
+    role: "CEO, BizCorex",
     avatar: "/avatars/placeholder.jpg",
   },
   {
     quote:
       "Strong communicator and technical leader. Our legacy upgrade and vision AI proof-of-concept — OCR and image workflows — would not have succeeded without his guidance.",
-    author: "Client Name",
-    role: "Project Manager",
-    avatar: "/avatars/placeholder.jpg",
-  },
-  {
-    quote:
-      "A true vision AI developer — integrated OCR and multimodal LLM features into our .NET app quickly, with clean architecture and excellent documentation.",
-    author: "Client Name",
-    role: "Product Owner",
+    author: "Abraham Celic",
+    role: "CloudOIp",
     avatar: "/avatars/placeholder.jpg",
   },
 ];

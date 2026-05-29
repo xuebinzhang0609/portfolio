@@ -65,7 +65,7 @@ export default function Testimonials() {
             What clients <em>say</em>
           </h2>
           <p className="testimonials__note">
-            Placeholder reviews — add real client feedback on vision AI and full-stack work from goLance.
+            Feedback from clients on vision AI, enterprise web, and full-stack delivery.
           </p>
         </Reveal>
 

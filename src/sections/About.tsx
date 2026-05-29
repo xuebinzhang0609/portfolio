@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { HiOutlineSparkles } from "react-icons/hi";
 import Reveal from "@/components/Reveal";
+import SectionBackground from "@/components/SectionBackground";
 import { useParallax } from "@/hooks/useParallax";
 import { about, profile } from "@/data/portfolio";
 import "./About.css";
@@ -11,6 +12,7 @@ export default function About() {
 
   return (
     <section id="about" className="about section">
+      <SectionBackground image={profile.backgroundImages.about} opacity={0.32} />
       <div className="container about__grid">
         <Reveal className="about__visual">
           <div className="about__image-wrap" ref={parallaxRef}>

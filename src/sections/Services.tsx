@@ -10,7 +10,8 @@ import {
 } from "react-icons/hi";
 import ParallaxBand from "@/components/ParallaxBand";
 import Reveal from "@/components/Reveal";
-import { services } from "@/data/portfolio";
+import SectionBackground from "@/components/SectionBackground";
+import { profile, services } from "@/data/portfolio";
 import "./Services.css";
 
 const iconMap: Record<string, ReactNode> = {
@@ -25,6 +26,7 @@ const iconMap: Record<string, ReactNode> = {
 export default function Services() {
   return (
     <section id="services" className="services section">
+      <SectionBackground image={profile.backgroundImages.services} opacity={0.28} />
       <ParallaxBand speed={0.15} className="services__bg-wrap">
         <div className="services__bg" />
       </ParallaxBand>
