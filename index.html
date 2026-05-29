@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="XueBin Zhang — AI Developer & AI-Powered Full-Stack Developer. .NET, React, Angular, React Native, Expo, Ionic, Xamarin."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>XueBin Zhang | AI-Powered Full-Stack Developer</title>
+    <style>
+      #boot-msg {
+        margin: 0;
+        padding: 2rem;
+        font-family: system-ui, sans-serif;
+        background: #050508;
+        color: #c9a962;
+        min-height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="boot-msg">Loading portfolio…</p>
+    <div id="root"></div>
+    <script>
+      window.addEventListener("error", function (e) {
+        var msg = document.getElementById("boot-msg");
+        if (msg) {
+          msg.style.color = "#ff6b6b";
+          msg.innerHTML =
+            "<strong>Failed to load.</strong><br>Run <code>npm run dev</code> in the project folder, then open the <strong>localhost</strong> URL from the terminal (not the HTML file).<br><br>" +
+            (e.message || "Unknown error");
+        }
+      });
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,125 @@
+.experience {
+  background: linear-gradient(180deg, var(--bg-deep), var(--bg));
+}
+
+.experience__header {
+  margin-bottom: 4rem;
+}
+
+.experience__note {
+  margin-top: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-dim);
+}
+
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--accent), transparent);
+}
+
+.timeline__item {
+  position: relative;
+  padding-bottom: 3rem;
+}
+
+.timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline__marker {
+  position: absolute;
+  left: -2rem;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  margin-left: -5.5px;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.timeline__period {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.timeline__role {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0.35rem 0 0.15rem;
+}
+
+.timeline__company {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-bottom: 0.75rem;
+}
+
+.timeline__desc {
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 640px;
+  margin-bottom: 1rem;
+}
+
+.timeline__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.timeline__tag {
+  padding: 0.3rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+
+@media (max-width: 900px) {
+  .experience__header {
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .timeline {
+    padding-left: 1.25rem;
+  }
+
+  .timeline__marker {
+    left: -1.25rem;
+    width: 10px;
+    height: 10px;
+    margin-left: -4.5px;
+  }
+
+  .timeline__role {
+    font-size: 1.15rem;
+  }
+
+  .timeline__desc {
+    font-size: 0.9rem;
+  }
+
+  .timeline__item {
+    padding-bottom: 2.25rem;
+  }
+}

@@ -1,0 +1,92 @@
+/* ─── Mobile-first responsive overrides ─── */
+
+@media (max-width: 900px) {
+  :root {
+    --section-pad: clamp(3.5rem, 10vw, 5rem);
+    --container: min(1200px, 94vw);
+    --navbar-offset: calc(4.25rem + env(safe-area-inset-top, 0px));
+  }
+
+  .section-title {
+    font-size: clamp(1.85rem, 6vw, 2.75rem);
+  }
+
+  .btn {
+    min-height: 48px;
+    padding: 0.85rem 1.35rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --section-pad: clamp(3rem, 8vw, 4rem);
+    --container: min(1200px, 90vw);
+    --navbar-offset: calc(3.75rem + env(safe-area-inset-top, 0px));
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .section-title {
+    font-size: clamp(1.65rem, 7vw, 2.25rem);
+  }
+
+  /* Full-width buttons in content only — not navbar */
+  .hero__actions .btn,
+  .contact__submit,
+  .projects__github .btn,
+  .navbar__mobile-cta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 380px) {
+  :root {
+    --container: min(1200px, 92vw);
+  }
+}
+
+/* Prevent horizontal scroll from animations / wide children */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+@supports not (overflow-x: clip) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Touch-friendly: remove hover lift on touch devices */
+@media (hover: none) {
+  .service-card:hover,
+  .skills__category:hover {
+    transform: none;
+  }
+
+  .project-card__overlay {
+    opacity: 1;
+    background: rgba(5, 5, 8, 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skills__marquee-track {
+    animation: none;
+  }
+}

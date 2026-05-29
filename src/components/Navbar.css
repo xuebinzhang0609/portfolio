@@ -1,0 +1,189 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  --navbar-bar-height: 4.25rem;
+}
+
+.navbar--scrolled .navbar__bar,
+.navbar--open .navbar__bar {
+  background: rgba(5, 5, 8, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar__bar {
+  padding-top: env(safe-area-inset-top);
+  min-height: calc(var(--navbar-bar-height) + env(safe-area-inset-top, 0px));
+  display: flex;
+  align-items: center;
+  transition: background 0.4s, border-color 0.4s;
+}
+
+.navbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: var(--navbar-bar-height);
+}
+
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--text);
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.navbar__logo-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.8rem;
+  letter-spacing: -0.05em;
+  border: 1px solid var(--border-hover);
+  border-radius: 10px;
+  color: var(--accent);
+}
+
+.navbar__logo-text {
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 0.25rem;
+  flex: 1;
+  justify-content: center;
+  min-width: 0;
+}
+
+.navbar__link {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: 100px;
+  transition: color 0.3s, background 0.3s;
+  white-space: nowrap;
+}
+
+.navbar__link:hover,
+.navbar__link--active {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.navbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.navbar__cta {
+  padding: 0.65rem 1.25rem;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.navbar__burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.navbar__burger span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  background: var(--text);
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.navbar__burger--open span:first-child {
+  transform: translateY(8px) rotate(45deg);
+}
+.navbar__burger--open span:last-child {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile drawer — sits below the bar, never overlaps logo/burger row */
+.navbar__drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+  max-height: calc(100dvh - var(--navbar-bar-height) - env(safe-area-inset-top, 0px));
+  overflow-y: auto;
+}
+
+.navbar__drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 0 1.25rem;
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.navbar__drawer-inner > button:not(.navbar__mobile-cta) {
+  padding: 0.9rem 1rem;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  border-radius: 10px;
+  min-height: 48px;
+  width: 100%;
+}
+
+.navbar__drawer-inner > button:not(.navbar__mobile-cta):hover,
+.navbar__drawer-inner > button:not(.navbar__mobile-cta):active {
+  background: var(--accent-soft);
+}
+
+.navbar__mobile-cta {
+  margin-top: 0.5rem;
+  width: 100%;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    --navbar-bar-height: 3.75rem;
+  }
+
+  .navbar__logo-text {
+    display: none;
+  }
+
+  .navbar__logo-mark {
+    width: 36px;
+    height: 36px;
+    font-size: 0.72rem;
+  }
+}
