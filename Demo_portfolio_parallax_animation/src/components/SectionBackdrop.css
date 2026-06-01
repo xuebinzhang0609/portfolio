@@ -1,0 +1,116 @@
+.section-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Subtle mesh grid (matches hero) */
+.section-backdrop__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(201, 169, 98, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201, 169, 98, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 10%, transparent 72%);
+  opacity: 0.85;
+}
+
+/* Soft blurred orbs */
+.section-backdrop__orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.9;
+}
+
+.section-backdrop__orb--1 {
+  width: min(42vw, 420px);
+  height: min(42vw, 420px);
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.14) 0%, transparent 68%);
+}
+
+.section-backdrop__orb--2 {
+  width: min(36vw, 340px);
+  height: min(36vw, 340px);
+  bottom: -8%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(94, 196, 212, 0.1) 0%, transparent 70%);
+}
+
+.section-backdrop__orb--3 {
+  width: min(22vw, 200px);
+  height: min(22vw, 200px);
+  top: 45%;
+  left: 38%;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.08) 0%, transparent 72%);
+}
+
+.section-backdrop__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.section-backdrop--glow-top .section-backdrop__glow {
+  background: radial-gradient(
+    ellipse 90% 55% at 50% 0%,
+    rgba(201, 169, 98, 0.09) 0%,
+    transparent 62%
+  );
+}
+
+.section-backdrop--glow-bottom .section-backdrop__glow {
+  background: radial-gradient(
+    ellipse 80% 50% at 50% 100%,
+    rgba(94, 196, 212, 0.07) 0%,
+    transparent 65%
+  );
+}
+
+/* Per-section orb tweaks */
+.section-backdrop--skills .section-backdrop__orb--1 {
+  top: 5%;
+  right: 2%;
+}
+
+.section-backdrop--projects .section-backdrop__orb--2 {
+  bottom: 10%;
+  left: 15%;
+}
+
+.section-backdrop--contact .section-backdrop__orb--1 {
+  width: min(50vw, 480px);
+  top: 20%;
+  right: -12%;
+}
+
+.section-backdrop--experience .section-backdrop__grid {
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black 5%, transparent 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .section-backdrop__orb--1 {
+    animation: backdrop-drift-1 18s ease-in-out infinite;
+  }
+
+  .section-backdrop__orb--2 {
+    animation: backdrop-drift-2 22s ease-in-out infinite;
+  }
+}
+
+@keyframes backdrop-drift-1 {
+  50% {
+    transform: translate(-16px, 12px) scale(1.04);
+  }
+}
+
+@keyframes backdrop-drift-2 {
+  50% {
+    transform: translate(14px, -16px) scale(1.03);
+  }
+}

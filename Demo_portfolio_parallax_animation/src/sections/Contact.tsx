@@ -1,11 +1,13 @@
 import { motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import "./Contact.css";
 
 export default function Contact() {
   return (
     <section id="contact" className="contact">
+      <SectionBackdrop variant="grid-orbs" className="section-backdrop--contact" />
       <div className="container contact__inner">
         <div className="contact__info">
           <Reveal><p className="section-label">Contact</p></Reveal>

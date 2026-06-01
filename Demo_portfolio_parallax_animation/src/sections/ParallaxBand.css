@@ -11,15 +11,27 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* Matches photo tones when parallax shifts edges */
+  background: linear-gradient(180deg, #0c1a2e 0%, #081220 50%, #061018 100%);
+}
+
+/* Extra vertical overscan so scroll parallax never exposes top/bottom gaps */
+.parallax-band__img-scaler {
+  position: absolute;
+  top: -45%;
+  left: -20%;
+  width: 140%;
+  height: 190%;
+  will-change: transform;
+  transform-origin: center center;
 }
 
 .parallax-band__img {
-  position: absolute;
-  inset: -20%;
-  width: 140%;
-  height: 140%;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
-  will-change: transform;
+  object-position: center 38%;
 }
 
 .parallax-band__overlay {

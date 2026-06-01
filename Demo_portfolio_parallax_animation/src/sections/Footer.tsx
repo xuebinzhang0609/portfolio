@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
+import SectionBackdrop from "@/components/SectionBackdrop";
 
 export default function Footer() {
   return (
@@ -10,6 +11,7 @@ export default function Footer() {
       viewport={{ once: true }}
       transition={{ duration: 0.8 }}
     >
+      <SectionBackdrop variant="glow-bottom" />
       <div className="container footer__inner">
         <div className="footer__socials">
           <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>

@@ -12,15 +12,15 @@ export default function ParallaxBand() {
     const band = bandRef.current;
     if (!band || prefersReducedMotion()) return;
 
-    const img = band.querySelector(".parallax-band__img");
-    if (!img) return;
+    const scaler = band.querySelector(".parallax-band__img-scaler");
+    if (!scaler) return;
 
     const tween = gsap.fromTo(
-      img,
-      { yPercent: -25, scale: 1.12 },
+      scaler,
+      { y: "-8%", scale: 1.06 },
       {
-        yPercent: 25,
-        scale: 1.12,
+        y: "8%",
+        scale: 1.06,
         ease: "none",
         scrollTrigger: { trigger: band, start: "top bottom", end: "bottom top", scrub: true },
       }
@@ -32,7 +32,9 @@ export default function ParallaxBand() {
   return (
     <section className="parallax-band" ref={bandRef} aria-label="Quote">
       <div className="parallax-band__img-wrap">
-        <img src="/b_photo_2.png" alt="" className="parallax-band__img" />
+        <div className="parallax-band__img-scaler">
+          <img src="/b_photo_2.png" alt="" className="parallax-band__img" />
+        </div>
       </div>
       <div className="parallax-band__overlay" />
       <Reveal className="parallax-band__content">

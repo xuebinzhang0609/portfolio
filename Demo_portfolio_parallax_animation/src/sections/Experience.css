@@ -1,0 +1,438 @@
+/* Datawizz-style career journey stepper */
+.experience {
+  padding: var(--section-pad) 0 0;
+  background: var(--bg-deep);
+  position: relative;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.experience__intro {
+  text-align: center;
+  margin-bottom: clamp(1.5rem, 3vh, 2.5rem);
+  position: relative;
+  z-index: 1;
+}
+
+.experience__title {
+  max-width: none;
+  margin-inline: auto;
+  white-space: nowrap;
+  font-size: clamp(1.65rem, 3.6vw, 3rem);
+}
+
+.experience__subtitle {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  max-width: 540px;
+  margin-inline: auto;
+  line-height: 1.5;
+}
+
+/* Pinned stage — room for full card, no clipping */
+.experience__pin {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vh, 3rem) 0;
+  overflow: visible;
+}
+
+.experience__layout {
+  --exp-circle: 2.75rem;
+  --exp-rail-gap: clamp(1.25rem, 2.5vw, 2rem);
+  --exp-card-h: clamp(248px, 32vh, 292px);
+  --exp-stage-h: clamp(300px, 40vh, 360px);
+  position: relative;
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--exp-circle) minmax(0, 1fr);
+  column-gap: var(--exp-rail-gap);
+  align-items: center;
+  min-height: var(--exp-stage-h);
+}
+
+/* ── Left: detail card ── */
+.experience__panels-col {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  min-width: 0;
+}
+
+.experience__panels {
+  position: relative;
+  height: var(--exp-card-h);
+  width: 100%;
+  max-width: min(460px, 88%);
+}
+
+.exp-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.15rem 1.35rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(24, 24, 36, 0.97) 0%, rgba(10, 10, 16, 0.99) 100%);
+  backdrop-filter: blur(20px);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.35),
+    0 24px 64px rgba(0, 0, 0, 0.4);
+  visibility: hidden;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.exp-panel:first-child {
+  visibility: visible;
+  opacity: 1;
+}
+
+.exp-panel__glow {
+  position: absolute;
+  top: -15%;
+  left: -5%;
+  width: 55%;
+  height: 55%;
+  background: radial-gradient(circle, rgba(201, 169, 98, 0.1) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.exp-panel__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.exp-panel__period {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.exp-panel__company {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.exp-panel__role {
+  font-size: clamp(1rem, 1.65vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.22;
+  margin-bottom: 0.65rem;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.exp-panel__body {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.15rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.exp-panel__body::-webkit-scrollbar {
+  width: 3px;
+}
+
+.exp-panel__body::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+.exp-panel__desc {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
+}
+
+.exp-panel__highlight {
+  font-size: 0.8rem;
+  color: var(--cyan);
+  margin-bottom: 0.65rem;
+}
+
+.exp-panel__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.exp-panel__tag {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  padding: 0.28rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* ── Timeline overlay: rail centered in middle column ── */
+.experience__steps-col {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  z-index: 1;
+  min-width: 0;
+  pointer-events: none;
+}
+
+.experience__steps-viewport {
+  position: relative;
+  height: var(--exp-stage-h);
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    180deg,
+    transparent 0%,
+    black 6%,
+    black 94%,
+    transparent 100%
+  );
+}
+
+.experience__steps-track {
+  will-change: transform;
+}
+
+.experience__steps-list {
+  list-style: none;
+}
+
+.exp-step {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--exp-circle) minmax(0, 1fr);
+  grid-column: 1 / -1;
+  column-gap: var(--exp-rail-gap);
+  align-items: start;
+  opacity: 0.35;
+}
+
+.exp-step:not(:last-child) {
+  min-height: calc(var(--exp-circle) + 0.35rem + clamp(7.5rem, 16vh, 10rem));
+}
+
+.exp-step:first-child {
+  min-height: calc(
+    (clamp(7.5rem, 16vh, 10rem) / 2) + 0.35rem + var(--exp-circle) + 0.35rem + clamp(7.5rem, 16vh, 10rem)
+  );
+}
+
+.exp-step:last-child {
+  min-height: calc(var(--exp-circle) + 0.35rem + (clamp(7.5rem, 16vh, 10rem) / 2));
+}
+
+.exp-step.is-active {
+  opacity: 1;
+}
+
+.exp-step.is-complete {
+  opacity: 0.65;
+}
+
+/* Col 2: circle on rail; col 3: labels to the right */
+.exp-step__text {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  justify-self: start;
+  align-self: center;
+  text-align: left;
+  width: max-content;
+  max-width: min(260px, 38vw);
+  pointer-events: auto;
+}
+
+.exp-step__connector--before {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+}
+
+.exp-step:first-child .exp-step__text,
+.exp-step:first-child .exp-step__num {
+  grid-row: 2;
+}
+
+.exp-step:first-child .exp-step__connector:not(.exp-step__connector--before) {
+  grid-row: 3;
+}
+
+.exp-step:not(:first-child) .exp-step__text,
+.exp-step:not(:first-child) .exp-step__num {
+  grid-row: 1;
+}
+
+.exp-step:not(:first-child) .exp-step__connector {
+  grid-row: 2;
+}
+
+.exp-step__connector:not(.exp-step__connector--before):not(.exp-step__connector--after) {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.exp-step__connector--after {
+  grid-column: 2;
+  justify-self: center;
+}
+
+.exp-step__title {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.exp-step__period {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.exp-step__num {
+  grid-column: 2;
+  justify-self: center;
+  align-self: center;
+  position: relative;
+  z-index: 2;
+  width: var(--exp-circle);
+  height: var(--exp-circle);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--bg-deep);
+  color: var(--text-dim);
+  transition: border-color 0.35s, color 0.35s, box-shadow 0.35s;
+}
+
+.exp-step.is-active .exp-step__num {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 4px var(--bg-deep), 0 0 20px var(--accent-soft);
+}
+
+.exp-step.is-complete .exp-step__num {
+  border-color: rgba(201, 169, 98, 0.45);
+  color: var(--accent);
+}
+
+.exp-step__connector {
+  --connector-h: clamp(7.5rem, 16vh, 10rem);
+  position: relative;
+  width: 2px;
+  height: var(--connector-h);
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 999px;
+}
+
+.exp-step__connector--half {
+  height: calc(var(--connector-h) / 2);
+}
+
+.exp-step__connector--before {
+  margin-top: 0;
+  margin-bottom: 0.35rem;
+}
+
+.exp-step__connector--after {
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}
+
+.exp-step__connector-track {
+  position: absolute;
+  inset: 0;
+  background: var(--border);
+  border-radius: 999px;
+}
+
+.exp-step__connector-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--accent), var(--cyan));
+  border-radius: 999px;
+  transform: scaleY(0);
+  transform-origin: top center;
+  will-change: transform;
+}
+
+/* Mobile */
+.experience__mobile {
+  display: none;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: var(--section-pad);
+}
+
+.exp-panel--mobile {
+  position: relative;
+  visibility: visible;
+  opacity: 1;
+  padding: 1.5rem;
+  display: block;
+  overflow: visible;
+}
+
+@media (max-width: 1024px) {
+  .experience__pin {
+    display: none;
+  }
+
+  .experience__mobile {
+    display: flex;
+  }
+}
+
+@media (max-width: 1100px) and (min-width: 1025px) {
+  .experience__layout {
+    --exp-rail-gap: 1rem;
+  }
+
+  .experience__panels {
+    max-width: min(440px, 100%);
+  }
+}
+
+@media (max-width: 900px) {
+  .experience__title {
+    white-space: normal;
+    font-size: clamp(1.5rem, 5vw, 2.25rem);
+  }
+
+  .exp-step__title {
+    white-space: normal;
+    font-size: 0.9rem;
+  }
+}

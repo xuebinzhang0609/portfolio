@@ -1,8 +1,10 @@
 @import "../components/Navbar.css";
 @import "../components/ScrollProgress.css";
+@import "../components/SectionBackdrop.css";
 @import "../sections/Hero.css";
 @import "../sections/About.css";
 @import "../sections/Skills.css";
+@import "../sections/Experience.css";
 @import "../sections/ParallaxBand.css";
 @import "../sections/Projects.css";
 @import "../sections/Services.css";
@@ -138,10 +140,35 @@ button {
   transform: translateY(-2px);
 }
 
+/* Decorative backdrops sit behind section content */
+.skills,
+.experience,
+.services,
+.contact,
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+.projects {
+  position: relative;
+}
+
+.skills > :not(.section-backdrop),
+.experience > :not(.section-backdrop),
+.projects > :not(.section-backdrop),
+.services > :not(.section-backdrop),
+.contact > :not(.section-backdrop),
+.footer > :not(.section-backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
 .footer {
   padding: 3rem 0 2rem;
   border-top: 1px solid var(--border);
   text-align: center;
+  background: var(--bg-deep);
 }
 
 .footer__inner {

@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { about, profile } from "@/data/portfolio";
 import { isMobileLayout, prefersReducedMotion } from "@/hooks/useLenisGsap";
 import Reveal from "@/components/Reveal";
+import ScrollFillText from "@/components/ScrollFillText";
 import "./About.css";
 
 export default function About() {
@@ -62,9 +63,12 @@ export default function About() {
       <div className="about__inner container">
         <div className="about__text">
           <Reveal><p className="section-label">About Me</p></Reveal>
-          <Reveal delay={0.1}>
-            <h2 className="about__headline">{about.headline}</h2>
-          </Reveal>
+          <ScrollFillText
+            triggerRef={sectionRef}
+            text={about.headline}
+            className="about__headline"
+            as="h2"
+          />
           {about.paragraphs.map((p, i) => (
             <p key={i} className="about__paragraph">{p}</p>
           ))}

@@ -68,7 +68,21 @@
 
 ---
 
-## 5. Parallax photo band (quote section)
+## 5. Experience (Datawizz “How it works” style)
+
+**What to show:** Scroll slowly — watch the **left timeline move up** while the **right card stays fixed**; connector lines fill **gradually** (0→100%).
+
+**What to say:**
+
+> “This follows the ‘How it works’ pattern from sites like [Datawizz](https://datawizz.framer.website/) — but with an important detail: the **right detail card stays in place** while the **left timeline scrolls** through a taller track. Each connector line **fills by percentage** as you scroll — not just on/off — so progress feels precise and premium.
+>
+> For your company site, use this for ‘How we work’, onboarding steps, or service walkthroughs.”
+
+**Client benefit:** Premium scroll storytelling like top Framer marketing sites.
+
+---
+
+## 6. Parallax photo band (quote section)
 
 **What to show:** Scroll through the full-width image slowly.
 
@@ -160,6 +174,7 @@
 | **Hero** | 3D AI background, mouse tilt, layered parallax, elegant entrance. |
 | **About** | Pinned scroll storytelling — text and photo move at different speeds. |
 | **Skills** | Infinite marquee + skill bars that animate on scroll. |
+| **Experience** | Datawizz-style pinned steps — left timeline, right panel swaps on scroll. |
 | **Photo band** | Full-width parallax image with quote — premium editorial break. |
 | **Projects** | Vertical scroll drives a horizontal project gallery. |
 | **Services** | Cards stagger in on scroll with hover lift. |

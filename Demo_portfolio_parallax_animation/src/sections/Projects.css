@@ -1,6 +1,7 @@
 /* FIX: overflow visible + centered cards so tops aren't clipped during horizontal scroll */
 .projects {
   background: var(--bg-deep);
+  position: relative;
 }
 
 .projects__header {

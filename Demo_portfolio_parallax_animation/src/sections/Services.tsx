@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { services } from "@/data/portfolio";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import "./Services.css";
 
 const cardVariants = {
@@ -16,6 +17,7 @@ const cardVariants = {
 export default function Services() {
   return (
     <section id="services" className="services">
+      <SectionBackdrop variant="glow-top" />
       <div className="container">
         <div className="services__header">
           <Reveal><p className="section-label">What I Offer</p></Reveal>
@@ -34,11 +36,15 @@ export default function Services() {
               viewport={{ once: true, margin: "-60px" }}
               custom={i}
               variants={cardVariants}
-              whileHover={{ y: -6, transition: { duration: 0.35 } }}
+              whileHover={{ y: -5, transition: { duration: 0.35 } }}
             >
-              <div className="service-card__icon">{s.icon}</div>
-              <h3 className="service-card__title">{s.title}</h3>
-              <p className="service-card__desc">{s.description}</p>
+              <span className="service-card__shine service-card__shine--bloom" aria-hidden />
+              <span className="service-card__shine service-card__shine--core" aria-hidden />
+              <div className="service-card__content">
+                <div className="service-card__icon">{s.icon}</div>
+                <h3 className="service-card__title">{s.title}</h3>
+                <p className="service-card__desc">{s.description}</p>
+              </div>
             </motion.article>
           ))}
         </div>

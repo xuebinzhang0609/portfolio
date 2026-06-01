@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { marqueeSkills, skills } from "@/data/portfolio";
 import { prefersReducedMotion } from "@/hooks/useLenisGsap";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import "./Skills.css";
 
 export default function Skills() {
@@ -36,6 +37,7 @@ export default function Skills() {
 
   return (
     <section id="skills" className="skills">
+      <SectionBackdrop variant="grid-orbs" className="section-backdrop--skills" />
       <div className="container skills__header">
         <Reveal><p className="section-label">Expertise</p></Reveal>
         <Reveal delay={0.1}><h2 className="section-title">Skills &amp; <em>Technologies</em></h2></Reveal>

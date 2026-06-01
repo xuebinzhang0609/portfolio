@@ -38,10 +38,12 @@
 }
 
 .about__headline {
-  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-size: clamp(1.85rem, 3.5vw, 2.65rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
   margin-bottom: 2rem;
+  max-width: 22ch;
 }
 
 .about__paragraph {

@@ -66,10 +66,47 @@ export const stats = [
   { value: "30+", label: "Happy Clients" },
 ];
 
+export const experience = [
+  {
+    step: "01",
+    title: "Vision AI & Leadership",
+    role: "Senior Full-Stack & Vision AI Developer",
+    company: "Enterprise Client / Agency",
+    period: "2020 — Present",
+    description:
+      "Led modernization to ASP.NET Core and Angular; delivered computer-vision features — OCR, document extraction, and multimodal LLM integration for internal tools.",
+    tags: ["Computer Vision", "ASP.NET Core", "Azure OpenAI", "OCR"],
+    highlight: "Led teams on practical vision AI adoption",
+  },
+  {
+    step: "02",
+    title: "Full-Stack Delivery",
+    role: "Full-Stack .NET Developer",
+    company: "Software Consultancy",
+    period: "2016 — 2020",
+    description:
+      "Delivered web portals, Kentico CMS, and cross-platform mobile apps with Xamarin, Ionic, and React Native for field and customer-facing products.",
+    tags: [".NET MVC", "Xamarin", "Ionic", "React Native"],
+    highlight: "End-to-end web and mobile for enterprise clients",
+  },
+  {
+    step: "03",
+    title: "Foundation",
+    role: "Software Developer",
+    company: "Technology Firm",
+    period: "2014 — 2016",
+    description:
+      "Built internal tools, SSRS reporting, and SOA integrations using C#, Web API, and Entity Framework.",
+    tags: ["C#", "Web API", "Entity Framework", "SSRS"],
+    highlight: "Solid engineering fundamentals and reporting",
+  },
+];
+
 export const navLinks = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
+  { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
   { id: "services", label: "Services" },
   { id: "contact", label: "Contact" },

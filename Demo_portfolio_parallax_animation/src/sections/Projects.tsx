@@ -3,6 +3,7 @@ import gsap from "gsap";
 import { projects } from "@/data/portfolio";
 import { isMobileLayout, prefersReducedMotion } from "@/hooks/useLenisGsap";
 import Reveal from "@/components/Reveal";
+import SectionBackdrop from "@/components/SectionBackdrop";
 import "./Projects.css";
 
 export default function Projects() {
@@ -52,6 +53,7 @@ export default function Projects() {
 
   return (
     <section id="projects" className="projects">
+      <SectionBackdrop variant="grid-orbs" className="section-backdrop--projects" />
       <div className="projects__header">
         <div className="container">
           <Reveal><p className="section-label">Portfolio</p></Reveal>
