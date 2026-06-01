@@ -1,0 +1,158 @@
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .about__inner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding-block: 6rem;
+  }
+
+  .about__text,
+  .about__visual {
+    padding-inline: max(4vw, calc((100vw - var(--container)) / 2));
+  }
+
+  .about__photo-wrap {
+    max-width: 400px;
+    margin-inline: auto;
+  }
+
+  .stats-strip__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+
+  .contact__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .projects__track-wrap {
+    height: auto;
+    max-height: none;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .navbar__links {
+    display: none;
+    position: fixed;
+    inset: var(--nav-height) 0 0 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    background: rgba(5, 5, 8, 0.96);
+    backdrop-filter: blur(20px);
+  }
+
+  .navbar__links.is-open {
+    display: flex;
+  }
+
+  .navbar__links a {
+    font-size: 1rem;
+  }
+
+  .navbar__toggle {
+    display: flex;
+  }
+
+  .navbar__toggle.is-active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+
+  .navbar__toggle.is-active span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .navbar__toggle.is-active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  .hero__stats {
+    gap: 1.25rem;
+  }
+
+  .hero__stat {
+    flex: 1 1 40%;
+    text-align: center;
+  }
+
+  .stats-strip__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .parallax-band__stats {
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .projects__track {
+    flex-direction: column;
+    padding-bottom: 3rem;
+  }
+
+  .project-card {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__categories {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .hero__orb {
+    animation: none;
+  }
+
+  .hero__scroll-line {
+    animation: none;
+  }
+
+  .about__paragraph,
+  .skills__card,
+  .service-card,
+  .contact__field,
+  .contact__submit {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .services,
+  .footer-reveal {
+    clip-path: none !important;
+  }
+}
+
+/* ── Mobile horizontal scroll disabled ── */
+@media (max-width: 1024px) {
+  .projects__pin {
+    height: auto !important;
+  }
+
+  .projects__track-wrap {
+    overflow: visible;
+  }
+
+  .projects__track {
+    transform: none !important;
+    flex-direction: column;
+    width: 100% !important;
+  }
+}

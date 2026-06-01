@@ -1,0 +1,123 @@
+/* FIX: overflow visible + centered cards so tops aren't clipped during horizontal scroll */
+.projects {
+  background: var(--bg-deep);
+}
+
+.projects__header {
+  padding: var(--section-pad) 0 2.5rem;
+  text-align: center;
+}
+
+.projects__pin {
+  position: relative;
+  overflow: visible;
+  padding: 3rem 0 4rem;
+}
+
+.projects__track-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: clamp(520px, 72vh, 680px);
+  padding: 2rem 0;
+}
+
+.projects__track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 max(4vw, calc((100vw - var(--container)) / 2));
+  will-change: transform;
+  align-items: stretch;
+}
+
+.project-card {
+  flex-shrink: 0;
+  width: clamp(300px, 38vw, 440px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--bg-card);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.4s, box-shadow 0.4s, transform 0.4s var(--ease-out-expo);
+}
+
+.project-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.38);
+  transform: translateY(-4px);
+}
+
+.project-card__img-wrap {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.project-card__img {
+  width: 100%;
+  height: 112%;
+  object-fit: cover;
+  object-position: center center;
+  will-change: transform;
+}
+
+.project-card__body {
+  padding: 1.4rem 1.5rem 1.6rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.project-card__category {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.45rem;
+}
+
+.project-card__title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.65rem;
+}
+
+.project-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.project-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.project-card__tag {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  padding: 0.22rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--text-dim);
+}
+
+.project-card__link {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.project-card__link:hover {
+  text-decoration: underline;
+}
