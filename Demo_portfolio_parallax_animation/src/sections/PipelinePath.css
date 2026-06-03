@@ -1,0 +1,300 @@
+.pipeline-path {
+  position: relative;
+  background: radial-gradient(
+    ellipse 80% 60% at 50% 55%,
+    rgba(88, 40, 120, 0.18) 0%,
+    var(--bg-deep) 55%
+  );
+  padding-top: var(--section-pad);
+  overflow: hidden;
+}
+
+.section-backdrop--pipeline .section-backdrop__grid {
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 50%, black 12%, transparent 70%);
+  opacity: 0.5;
+}
+
+.pipeline-path__intro {
+  text-align: center;
+  margin-bottom: clamp(1rem, 2vh, 1.75rem);
+  position: relative;
+  z-index: 2;
+}
+
+.pipeline-path__title {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.pipeline-path__subtitle {
+  margin-top: 0.75rem;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.pipeline-path__stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1140px);
+  margin-inline: auto;
+  padding: 2.5rem clamp(2rem, 4vw, 3.5rem) 2rem;
+  aspect-ratio: 800 / 440;
+  max-height: min(62vh, 540px);
+}
+
+.pipeline-path__glow {
+  position: absolute;
+  inset: 5% 10% 8%;
+  background: radial-gradient(
+    ellipse 50% 45% at 50% 48%,
+    rgba(192, 100, 255, 0.28) 0%,
+    rgba(120, 60, 180, 0.1) 50%,
+    transparent 72%
+  );
+  pointer-events: none;
+  filter: blur(32px);
+}
+
+.pipeline-path__glow--core {
+  inset: 22% 28% 28%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 200, 255, 0.2) 0%,
+    transparent 65%
+  );
+  filter: blur(20px);
+}
+
+.pipeline-path__stage--webgl .pipeline-path__glow {
+  opacity: 0.85;
+}
+
+.pipeline-path__stage--webgl .pipeline-path__track-outer,
+.pipeline-path__stage--webgl .pipeline-path__track,
+.pipeline-path__stage--webgl .pipeline-path__tube,
+.pipeline-path__stage--webgl .pipeline-path__progress-glow {
+  display: none;
+}
+
+/* 2D centerline progress — projected from 3D tube spine */
+.pipeline-path__progress--centerline {
+  stroke-width: 2.5;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Dots rendered in 3D on centerline — hide duplicate SVG circles */
+.pipeline-path__stage--webgl .pipeline-path__dot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* SVG fallback when WebGL context is lost */
+.pipeline-path__stage:not(.pipeline-path__stage--webgl) .pipeline-path__dot {
+  opacity: 1;
+}
+
+.pipeline-path__svg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.pipeline-path__path-ref {
+  pointer-events: none;
+}
+
+/* Glass infinity tube — layered strokes */
+.pipeline-path__track-outer {
+  stroke: rgba(0, 0, 0, 0.5);
+  stroke-width: 38;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipeline-path__track {
+  stroke: rgba(255, 255, 255, 0.06);
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pipeline-path__tube {
+  stroke: url(#pipeline-tube-grad);
+  stroke-width: 22;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.85;
+}
+
+.pipeline-path__progress-glow {
+  stroke: url(#pipeline-progress-grad);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.45;
+  filter: url(#pipeline-progress-glow);
+  pointer-events: none;
+}
+
+.pipeline-path__progress {
+  stroke: url(#pipeline-progress-grad);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#pipeline-progress-glow);
+}
+
+/* Connector: dot → elbow → label */
+.pipeline-path__link {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+  vector-effect: non-scaling-stroke;
+  transition: stroke 0.4s var(--ease-out-expo);
+}
+
+.pipeline-path__link.is-active {
+  stroke: rgba(245, 215, 110, 0.75);
+}
+
+.pipeline-path__dot {
+  fill: #1a1028;
+  stroke: rgba(255, 255, 255, 0.25);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.4;
+  transition:
+    opacity 0.35s,
+    stroke 0.35s,
+    fill 0.35s,
+    filter 0.35s;
+}
+
+.pipeline-path__dot.is-lit {
+  opacity: 1;
+  fill: #f5d76e;
+  stroke: #fff8e7;
+  stroke-width: 2.5;
+  filter: drop-shadow(0 0 8px rgba(245, 215, 110, 1))
+    drop-shadow(0 0 16px rgba(245, 215, 110, 0.6));
+}
+
+/* Labels at connector endpoints */
+.pipeline-path__labels {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pipeline-path__label {
+  position: absolute;
+  left: var(--lx, 50%);
+  top: var(--ly, 50%);
+  font-size: clamp(0.8rem, 1.15vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+  transition:
+    color 0.45s var(--ease-out-expo),
+    opacity 0.45s var(--ease-out-expo),
+    text-shadow 0.45s;
+  opacity: 0.5;
+}
+
+.pipeline-path__label--up {
+  transform: translate(-50%, calc(-100% - 10px));
+}
+
+.pipeline-path__label--down {
+  transform: translate(-50%, 10px);
+}
+
+.pipeline-path__label--left {
+  transform: translate(calc(-100% - 12px), -50%);
+  text-align: right;
+}
+
+.pipeline-path__label--right {
+  transform: translate(12px, -50%);
+  text-align: left;
+}
+
+.pipeline-path__label.is-active {
+  opacity: 0.85;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.pipeline-path__label.is-current {
+  opacity: 1;
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 0 20px rgba(232, 196, 255, 0.45);
+}
+
+.pipeline-path__mobile {
+  display: none;
+  list-style: none;
+  gap: 0.75rem;
+  padding-bottom: var(--section-pad);
+  position: relative;
+  z-index: 2;
+}
+
+.pipeline-path__mobile li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  padding: 0.5rem 0;
+  border-left: 2px solid var(--border);
+  padding-left: 1rem;
+  opacity: 0.45;
+  transition: opacity 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.pipeline-path__mobile li.is-active {
+  opacity: 1;
+  color: var(--text);
+  border-left-color: var(--accent);
+}
+
+.pipeline-path__mobile-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+.pipeline-path__mobile li.is-active .pipeline-path__mobile-dot {
+  background: #f5d76e;
+  box-shadow: 0 0 12px rgba(245, 215, 110, 0.8);
+}
+
+@media (max-width: 1024px) {
+  .pipeline-path__stage {
+    display: none;
+  }
+
+  .pipeline-path__mobile {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pipeline-path__dot,
+  .pipeline-path__link,
+  .pipeline-path__label {
+    transition: none;
+  }
+}

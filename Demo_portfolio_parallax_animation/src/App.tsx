@@ -8,6 +8,7 @@ import ExperienceSection from "@/sections/Experience";
 import ParallaxBand from "@/sections/ParallaxBand";
 import Projects from "@/sections/Projects";
 import Services from "@/sections/Services";
+import PipelinePath from "@/sections/PipelinePath";
 import Contact from "@/sections/Contact";
 import Footer from "@/sections/Footer";
 
@@ -26,6 +27,7 @@ export default function App() {
         <ParallaxBand />
         <Projects />
         <Services />
+        <PipelinePath />
         <Contact />
       </main>
       <Footer />

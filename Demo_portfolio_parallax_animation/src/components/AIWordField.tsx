@@ -249,7 +249,7 @@ export default function AIWordField() {
       <Canvas
         camera={{ position: [0, 0, 14], fov: 50 }}
         dpr={[1, 1.25]}
-        gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+        gl={{ antialias: true, alpha: true, powerPreference: "default" }}
         onCreated={({ gl }) => gl.setClearColor(0x000000, 0)}
       >
         <NeuralCore />
